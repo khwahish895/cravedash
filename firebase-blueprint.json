@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered user of the platform",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "addresses": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "Restaurant": {
+      "title": "Restaurant",
+      "description": "Food provider on the platform",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "rating": { "type": "number" },
+        "cuisine": { "type": "string" },
+        "location": { "type": "string" },
+        "deliveryTime": { "type": "string" },
+        "image": { "type": "string" },
+        "categories": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["name", "cuisine"]
+    },
+    "MenuItem": {
+      "title": "Menu Item",
+      "description": "Specific dish offered by a restaurant",
+      "type": "object",
+      "properties": {
+        "restaurantId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "image": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["restaurantId", "name", "price"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Food order placed by a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "restaurantId": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["preparing", "out_for_delivery", "delivered", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "deliveryAddress": { "type": "string" }
+      },
+      "required": ["userId", "restaurantId", "items", "totalAmount", "status", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User review for a restaurant",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "restaurantId": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "restaurantId", "rating", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/restaurants/{restaurantId}": {
+      "schema": "Restaurant",
+      "description": "Restaurant data"
+    },
+    "/restaurants/{restaurantId}/menuItems/{itemId}": {
+      "schema": "MenuItem",
+      "description": "Menu items for a restaurant"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Checkout orders"
+    },
+    "/restaurants/{restaurantId}/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Restaurant reviews"
+    }
+  }
+}

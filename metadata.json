@@ -1,0 +1,6 @@
+{
+  "name": "CraveDash",
+  "description": "A premium food delivery platform with real-time tracking, AI-powered recommendations, and seamless Stripe payments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
